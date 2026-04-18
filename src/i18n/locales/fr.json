@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "roadmap": "Parcours",
+    "docs": "Docs",
+    "handsOn": "Pratique",
+    "search": "Chercher..."
+  },
+  "home": {
+    "title": "Maîtrisez UML 2.5",
+    "subtitle": "Parcours interactif, suivi des progrès et outils de pratique pour maîtriser l'Unified Modeling Language.",
+    "startRoadmap": "Démarrer le Parcours",
+    "viewDocs": "Voir la Documentation",
+    "features": {
+      "roadmap": "Parcours Interactif",
+      "diagrams": "14 Types de Diagrammes",
+      "progress": "Suivi des Progrès",
+      "practice": "Pratique Interactive"
+    }
+  },
+  "roadmap": {
+    "title": "Parcours Interactif",
+    "subtitle": "Cliquez sur un nœud pour voir les détails",
+    "all": "Tous",
+    "structural": "Structurels",
+    "behavioral": "Comportementaux",
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé",
+    "status": {
+      "pending": "En attente",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "skipped": "Ignoré"
+    },
+    "viewDetails": "Voir Détails",
+    "keyElements": "Éléments Clés",
+    "relationships": "Relations"
+  },
+  "docs": {
+    "title": "Documentation UML 2.5",
+    "subtitle": "Référence complète basée sur la spécification OMG UML 2.5.1.",
+    "searchPlaceholder": "Chercher des termes, diagrammes...",
+    "quickNav": "Navigation Rapide",
+    "glossary": "Glossaire",
+    "structural": "Diagrammes de Structure",
+    "behavioral": "Diagrammes de Comportement"
+  },
+  "handsOn": {
+    "title": "Pratique Interactive",
+    "subtitle": "Créez et prévisualisez des diagrammes UML de manière interactive en utilisant la syntaxe Mermaid.",
+    "editor": "Éditeur Mermaid",
+    "preview": "Aperçu",
+    "render": "Générer le Diagramme",
+    "templates": "Modèles",
+    "copy": "Copier",
+    "docs": "Docs",
+    "examples": "Exemples Rapides",
+    "external": "Outils Externes"
+  }
+}

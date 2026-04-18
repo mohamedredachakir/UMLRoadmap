@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "roadmap": "مسار التعلم",
+    "docs": "التوثيق",
+    "handsOn": "تطبيق عملي",
+    "search": "بحث..."
+  },
+  "home": {
+    "title": "أتقن لغة UML 2.5",
+    "subtitle": "مسار تعلم تفاعلي، تتبع التقدم، وأدوات تطبيق عملي لإتقان لغة النمذجة الموحدة.",
+    "startRoadmap": "ابدأ المسار",
+    "viewDocs": "عرض التوثيق",
+    "features": {
+      "roadmap": "مسار تعلم تفاعلي",
+      "diagrams": "14 نوعاً من الرسوم",
+      "progress": "تتبع التقدم",
+      "practice": "تطبيق عملي"
+    }
+  },
+  "roadmap": {
+    "title": "مسار التعلم التفاعلي",
+    "subtitle": "اضغط على أي عقدة لعرض التفاصيل",
+    "all": "الكل",
+    "structural": "هيكلية",
+    "behavioral": "سلوكية",
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم",
+    "status": {
+      "pending": "قيد الانتظار",
+      "in_progress": "في العمل",
+      "completed": "مكتمل",
+      "skipped": "تم تخطيه"
+    },
+    "viewDetails": "عرض التفاصيل",
+    "keyElements": "العناصر الأساسية",
+    "relationships": "العلاقات"
+  },
+  "docs": {
+    "title": "توثيق UML 2.5",
+    "subtitle": "مرجع كامل يعتمد على مواصفات OMG UML 2.5.1.",
+    "searchPlaceholder": "ابحث عن المصطلحات، الرسوم...",
+    "quickNav": "التنقل السريع",
+    "glossary": "قاموس المصطلحات",
+    "structural": "الرسوم التخطيطية الهيكلية",
+    "behavioral": "الرسوم التخطيطية السلوكية"
+  },
+  "handsOn": {
+    "title": "تطبيق عملي",
+    "subtitle": "أنشئ وعاين رسوم UML التخطيطية بشكل تفاعلي باستخدام صيغة Mermaid.",
+    "editor": "محرر Mermaid",
+    "preview": "معاينة",
+    "render": "رسم المخطط",
+    "templates": "القوالب",
+    "copy": "نسخ",
+    "docs": "التوثيق",
+    "examples": "أمثلة سريعة",
+    "external": "أدوات خارجية"
+  }
+}

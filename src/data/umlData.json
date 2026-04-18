@@ -1,0 +1,545 @@
+{
+  "version": "1.0.0",
+  "specification": "OMG UML 2.5.1",
+  "specRef": "formal/17-12-05",
+  "metadata": {
+    "title": "Interactive UML 2.5 Learning Roadmap",
+    "description": "Master UML 2.5 with interactive roadmaps, progress tracking, and guided learning paths",
+    "author": "UML Learning Platform",
+    "lastUpdated": "2024-12-01"
+  },
+  "glossary": [
+    {
+      "term": "Association",
+      "term_fr": "Association",
+      "term_ar": "ارتباط",
+      "definition": "A semantic relationship between typed instances. It has at least two memberEnds.",
+      "definition_fr": "Une relation sémantique entre des instances typées. Elle possède au moins deux extrémités.",
+      "definition_ar": "علاقة دلالية بين مثيلات مصنفة. لها طرفان على الأقل.",
+      "specRef": "§11.5"
+    },
+    {
+      "term": "Aggregation",
+      "term_fr": "Agrégation",
+      "term_ar": "تجميع",
+      "definition": "Whole-part relationship where part may exist independently from whole. Shown as hollow diamond (◇).",
+      "definition_fr": "Relation tout-partie où la partie peut exister indépendamment du tout. Représenté par un losange vide (◇).",
+      "definition_ar": "علاقة الكل بالجزء حيث يمكن للجزء أن يوجد بشكل مستقل عن الكل. يشار إليها بمعين مفرغ (◇).",
+      "specRef": "§11.5.3"
+    },
+    {
+      "term": "Composition",
+      "definition": "Strong whole-part relationship where part is destroyed with whole. Shown as filled diamond (◆).",
+      "specRef": "§11.5.3"
+    },
+    {
+      "term": "Generalization",
+      "definition": "Inheritance relationship. Solid line with hollow triangle pointing to superclass.",
+      "specRef": "§9.7"
+    },
+    {
+      "term": "Multiplicity",
+      "definition": "Constraining instance participation. Notation: 0..1, 1, *, 1..*.",
+      "specRef": "§7.5"
+    },
+    {
+      "term": "Stereotype",
+      "definition": "Extension of UML metamodel. Shown in guillemets like «interface», «entity».",
+      "specRef": "§12.3"
+    },
+    {
+      "term": "Visibility",
+      "definition": "Access level: + (public), - (private), # (protected), ~ (package).",
+      "specRef": "§7.4"
+    },
+    {
+      "term": "Constraint",
+      "definition": "Semantic condition or restriction. Shown in braces {readOnly}, {abstract}.",
+      "specRef": "§7.6"
+    },
+    {
+      "term": "Abstract Class",
+      "definition": "Cannot be instantiated. Shown with italic name or {abstract}.",
+      "specRef": "§11.4"
+    },
+    {
+      "term": "Interface",
+      "definition": "Contract specification. Shown as rectangle with «interface» or lollipop notation.",
+      "specRef": "§10.4"
+    },
+    {
+      "term": "Navigability",
+      "definition": "Whether an object can reach another. Shown with open arrowhead ►.",
+      "specRef": "§11.5.4"
+    },
+    {
+      "term": "Derived Attribute",
+      "definition": "Computed from other properties. Shown with slash prefix /.",
+      "specRef": "§9.5.4"
+    }
+  ],
+  "diagramTypes": {
+    "structure": [
+      {
+        "id": "class-diagram",
+        "name": "Class Diagram",
+        "name_fr": "Diagramme de Classes",
+        "name_ar": "مخطط الفئات (Class Diagram)",
+        "level": "beginner",
+        "purpose": "Shows structure as related classes with features, constraints and relationships",
+        "purpose_fr": "Affiche la structure sous forme de classes liées avec leurs caractéristiques, contraintes et relations",
+        "purpose_ar": "يوضح بنية النظام كفئات مرتبطة بخصائصها وقيودها وعلاقاتها",
+        "specRef": "§9, §11",
+        "elements": ["class", "interface", "attribute", "operation", "association", "generalization", "dependency"],
+        "keyNotations": [
+          "Rectangle with 3 compartments: name, attributes, operations",
+          "Visibility: + - # ~",
+          "Static features underlined",
+          "Abstract in italics"
+        ],
+        "relationships": ["association", "aggregation", "composition", "generalization", "dependency", "realization"],
+        "example": "classDiagram\nclass Animal {\n  +String name\n  +makeSound()\n}\nclass Dog {\n  +bark()\n}\nDog --|> Animal"
+      },
+      {
+        "id": "object-diagram",
+        "name": "Object Diagram",
+        "level": "beginner",
+        "purpose": "Shows instance specifications at a point in time",
+        "specRef": "§9.8",
+        "elements": ["object", "slot", "link", "instanceSpecification"],
+        "keyNotations": [
+          "Rectangle with underlined name: objectName : ClassName",
+          "Slots show attribute values",
+          "Links represent associations"
+        ],
+        "example": "objectDiagram\nobject: Account\n  balance = 1000\n  status = active\nobject: Owner\n  name = John\nAccount -- Owner"
+      },
+      {
+        "id": "package-diagram",
+        "name": "Package Diagram",
+        "level": "beginner",
+        "purpose": "Organizes elements into packages with dependencies",
+        "specRef": "§12",
+        "elements": ["package", "import", "access", "merge", "elementImport"],
+        "keyNotations": [
+          "Rectangle with tab (folder icon)",
+          ":: separator for qualified names",
+          "Dashed arrow with «import», «access»"
+        ],
+        "example": "packageDiagram\npackage com.example.model\npackage com.example.view\ncom.example.view --> com.example.model : «import»"
+      },
+      {
+        "id": "component-diagram",
+        "name": "Component Diagram",
+        "level": "intermediate",
+        "purpose": "Shows components, interfaces, ports and connectors",
+        "specRef": "§11.6",
+        "elements": ["component", "interface", "port", "connector", "realization"],
+        "keyNotations": [
+          "Rectangle with component icon",
+          "Lollipop for provided interface",
+          "Socket for required interface"
+        ],
+        "example": "componentDiagram\ncomponent DataService {\n  port p1\n}\ninterface IDataProvider\nDataService --|> IDataProvider"
+      },
+      {
+        "id": "composite-structure",
+        "name": "Composite Structure Diagram",
+        "level": "intermediate",
+        "purpose": "Shows internal structure and collaboration roles",
+        "specRef": "§11.2",
+        "elements": ["classifier", "collaboration", "role", "part", "connector"],
+        "keyNotations": [
+          "Internal structure rectangle",
+          "Parts shown as nested rectangles",
+          "Connectors link roles"
+        ],
+        "example": "compositeStructure\nclassifier Engine\n  part pistons 1..4\n  part crankshaft\npistons -- crankshaft"
+      },
+      {
+        "id": "deployment-diagram",
+        "name": "Deployment Diagram",
+        "level": "intermediate",
+        "purpose": "Shows nodes, artifacts and deployment targets",
+        "specRef": "§19",
+        "elements": ["node", "artifact", "deployment", "device", "executionEnvironment"],
+        "keyNotations": [
+          "3D box for node",
+          "File icon for artifact",
+          "Arrow with «deploy»"
+        ],
+        "example": "deploymentDiagram\nnode Server\nnode DB\nartifact App\nServer -- DB : jdbc\nServer -- App : «deploy»"
+      },
+      {
+        "id": "profile-diagram",
+        "name": "Profile Diagram",
+        "level": "advanced",
+        "purpose": "Shows stereotypes, tagged values and extensions",
+        "specRef": "§12.3",
+        "elements": ["profile", "stereotype", "extension", "profileApplication"],
+        "keyNotations": [
+          "Profile as package with keyword",
+          "Extension arrow with <<extend>>",
+          "Stereotypes in guillemets"
+        ],
+        "example": "profileDiagram\nprofile MyProfile\nstereotype Entity <<metaclass>>\nclass Order\nOrder --|> Entity"
+      }
+    ],
+    "behavior": [
+      {
+        "id": "use-case-diagram",
+        "name": "Use Case Diagram",
+        "level": "beginner",
+        "purpose": "Shows actors, use cases and system boundaries",
+        "specRef": "§18",
+        "elements": ["actor", "useCase", "subject", "extend", "include", "association"],
+        "keyNotations": [
+          "Stick figure for actor",
+          "Ellipse for use case",
+          "System boundary as rectangle"
+        ],
+        "example": "useCaseDiagram\nactor User\nactor Admin\nusecase Login\nusecase Manage\nUser --> Login\nAdmin --> Manage\nLogin ..> Manage : <<include>>"
+      },
+      {
+        "id": "activity-diagram",
+        "name": "Activity Diagram",
+        "level": "intermediate",
+        "purpose": "Shows workflows, data flows and concurrency",
+        "specRef": "§15",
+        "elements": ["activity", "action", "controlFlow", "objectFlow", "decision", "fork", "join"],
+        "keyNotations": [
+          "Rounded rectangle for action",
+          "Arrow for control flow",
+          "Diamond for decision/merge",
+          "Bar for fork/join"
+        ],
+        "example": "activityDiagram\nstart\n:Login;\nif (valid) then (yes)\n  :Show Dashboard;\nelse (no)\n  :Show Error;\nendif\nstop"
+      },
+      {
+        "id": "state-machine",
+        "name": "State Machine Diagram",
+        "level": "intermediate",
+        "purpose": "Models discrete behavior through finite state transitions",
+        "specRef": "§14",
+        "elements": ["state", "transition", "event", "guard", "initial", "final"],
+        "keyNotations": [
+          "Rounded rectangle for state",
+          "Arrow with event trigger",
+          "Filled circle for initial",
+          "Two circles for final"
+        ],
+        "example": "stateDiagram-v2\n[*] --> Idle\nIdle --> Processing: start\nProcessing --> Complete: finish\nComplete --> [*]"
+      },
+      {
+        "id": "sequence-diagram",
+        "name": "Sequence Diagram",
+        "level": "intermediate",
+        "purpose": "Shows message exchanges over time between lifelines",
+        "specRef": "§17",
+        "elements": ["lifeline", "message", "executionSpecification", "fragment", "gate"],
+        "keyNotations": [
+          "Vertical lifeline with rectangle",
+          "Arrow for message",
+          "Dashed return arrow",
+          "Frame for fragments (alt, opt)"
+        ],
+        "example": "sequenceDiagram\nUser->>System: request\nSystem->>Database: query\nDatabase-->>System: result\nSystem-->>User: response"
+      },
+      {
+        "id": "communication-diagram",
+        "name": "Communication Diagram",
+        "level": "intermediate",
+        "purpose": "Shows object interactions with numbering",
+        "specRef": "§17",
+        "elements": ["collaboration", "link", "message", "interactionOperand"],
+        "keyNotations": [
+          "Objects in corner compartments",
+          "Numbered sequence on links",
+          "Square brackets for iteration"
+        ],
+        "example": "communicationDiagram\nobject1->object2[1]: message1\nobject2->object3[2]: message2\nobject3->object1[3]: response"
+      },
+      {
+        "id": "timing-diagram",
+        "name": "Timing Diagram",
+        "level": "advanced",
+        "purpose": "Shows state/value changes against time axis",
+        "specRef": "§17",
+        "elements": ["timeline", "stateInvariant", "value", "timeConstraint", "durationConstraint"],
+        "keyNotations": [
+          "Horizontal time axis",
+          "Lifelines with states",
+          "Constraint arrows"
+        ],
+        "example": "timingDiagram\ntimeline 50\nStateA: - - - - - - - - -\nStateB: - - - ==== - - -\nStateA => StateB: t1"
+      },
+      {
+        "id": "interaction-overview",
+        "name": "Interaction Overview Diagram",
+        "level": "advanced",
+        "purpose": "Shows activity diagram with interaction references",
+        "specRef": "§17",
+        "elements": ["interaction", "interactionUse", "fragment", "activityNode", "activityEdge"],
+        "keyNotations": [
+          "Activity nodes for interactions",
+          "Dashed action for interaction use",
+          "Ref to other diagrams"
+        ],
+        "example": "interactionOverview\ninitial\n:Login Sequence;\ndecision\n:Process Sequence;\nfinal"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "uml-basics",
+      "label": "UML Basics",
+      "level": "beginner",
+      "type": "concept",
+      "description": "Understanding UML fundamentals, notation rules, and the OMG specification.",
+      "children": ["class-diagram", "use-case-diagram"],
+      "specRef": "§1-§6",
+      "content": {
+        "definition": "UML (Unified Modeling Language) is an OMG standard for visualizing, specifying, constructing, and documenting software artifacts.",
+        "history": "UML 1.1 adopted in 1997. Version 2.5.1 is the latest major revision (December 2017).",
+        "keyConcepts": [
+          "14 diagram types: 7 structural, 7 behavioral",
+          "22 clauses in the specification",
+          "Common Structure (§7) defines core elements"
+        ]
+      }
+    },
+    {
+      "id": "class-diagram",
+      "label": "Class Diagram",
+      "level": "beginner",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Shows structure as related classes with features, constraints and relationships.",
+      "parent": "uml-basics",
+      "specRef": "§9, §11",
+      "content": {
+        "purpose": "Fundamental for object-oriented analysis and design",
+        "elements": ["Class rectangle with 3 compartments", "Visibility symbols (+ - # ~)", "Static underlined", "Abstract in italics"],
+        "relationships": {
+          "association": "Semantic relationship, solid line",
+          "aggregation": "Hollow diamond ◇, shared ownership",
+          "composition": "Filled diamond ◆, strong ownership",
+          "generalization": "Hollow triangle △, inheritance",
+          "dependency": "Dashed arrow ▷, transient usage",
+          "realization": "Dashed triangle, interface implementation"
+        }
+      }
+    },
+    {
+      "id": "object-diagram",
+      "label": "Object Diagram",
+      "level": "beginner",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Shows instance specifications at a specific point in time.",
+      "parent": "class-diagram",
+      "specRef": "§9.8",
+      "content": {
+        "purpose": "Snapshot of system state",
+        "elements": ["Underlined name: objectName : ClassName", "Slots with values", "Links for associations"]
+      }
+    },
+    {
+      "id": "package-diagram",
+      "label": "Package Diagram",
+      "level": "beginner",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Organizes model elements into packages with dependencies.",
+      "parent": "uml-basics",
+      "specRef": "§12",
+      "content": {
+        "purpose": "High-level organization",
+        "elements": ["Rectangle with tab", ":: qualified names", "Import/Access relationships"],
+        "visibility": "Public (+), Private (-) only"
+      }
+    },
+    {
+      "id": "use-case-diagram",
+      "label": "Use Case Diagram",
+      "level": "beginner",
+      "type": "diagram",
+      "diagramType": "behavior",
+      "description": "Shows actors, use cases, system boundaries and their relationships.",
+      "parent": "uml-basics",
+      "specRef": "§18",
+      "content": {
+        "purpose": "Requirements gathering and analysis",
+        "elements": ["Actor (stick figure)", "Use case (ellipse)", "System boundary"],
+        "relationships": ["Association (solid line)", "Include (dashed <<include>>)", "Extend (dashed <<extend>>)"]
+      }
+    },
+    {
+      "id": "activity-diagram",
+      "label": "Activity Diagram",
+      "level": "intermediate",
+      "type": "diagram",
+      "diagramType": "behavior",
+      "description": "Shows workflows, data flows and concurrent operations.",
+      "parent": "use-case-diagram",
+      "specRef": "§15",
+      "content": {
+        "purpose": "Business process modeling",
+        "elements": ["Action (rounded rectangle)", "Control flow (arrow)", "Decision (diamond)", "Fork/Join (bar)", "Input/output pins", "Object nodes", "Expansion regions"]
+      }
+    },
+    {
+      "id": "sequence-diagram",
+      "label": "Sequence Diagram",
+      "level": "intermediate",
+      "type": "diagram",
+      "diagramType": "behavior",
+      "description": "Shows message exchanges over time between lifelines.",
+      "parent": "class-diagram",
+      "specRef": "§17",
+      "content": {
+        "purpose": "Dynamic behavior and timing",
+        "elements": ["Lifeline (vertical line)", "Execution spec (rectangle on line)", "Message (arrow)", "Return (dashed arrow)"],
+        "fragments": ["alt (alternative)", "opt (optional)", "par (parallel)", "loop"]
+      }
+    },
+    {
+      "id": "state-machine",
+      "label": "State Machine",
+      "level": "intermediate",
+      "type": "diagram",
+      "diagramType": "behavior",
+      "description": "Models discrete behavior through finite state transitions.",
+      "parent": "activity-diagram",
+      "specRef": "§14",
+      "content": {
+        "purpose": "Object lifecycle modeling",
+        "elements": ["State (rounded rectangle)", "Transition (arrow with event)", "Initial (filled circle)", "Final (two circles)"],
+        "features": ["Entry/exit actions", "Do activities", "Internal transitions"]
+      }
+    },
+    {
+      "id": "component-diagram",
+      "label": "Component Diagram",
+      "level": "intermediate",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Shows components, interfaces, ports and connectors.",
+      "parent": "class-diagram",
+      "specRef": "§11.6",
+      "content": {
+        "purpose": "Component-based design",
+        "elements": ["Component rectangle", "Interface (lollipop/socket)", "Port", "Connector"],
+        "patterns": ["Ball-and-socket assembly", "Delegation connectors"]
+      }
+    },
+    {
+      "id": "deployment-diagram",
+      "label": "Deployment Diagram",
+      "level": "intermediate",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Shows nodes, artifacts and deployment configuration.",
+      "parent": "component-diagram",
+      "specRef": "§19",
+      "content": {
+        "purpose": "System deployment planning",
+        "elements": ["Node (3D box)", "Artifact (file icon)", "Deployment (arrow)"],
+        "types": ["Device", "ExecutionEnvironment"]
+      }
+    },
+    {
+      "id": "timing-diagram",
+      "label": "Timing Diagram",
+      "level": "advanced",
+      "type": "diagram",
+      "diagramType": "behavior",
+      "description": "Shows state/value changes against time axis for real-time systems.",
+      "parent": "sequence-diagram",
+      "specRef": "§17",
+      "content": {
+        "purpose": "Real-time and embedded systems",
+        "elements": ["Timeline", "State invariant", "Value", "Time constraint"],
+        "constraints": ["Duration constraint", "Timing constraint"]
+      }
+    },
+    {
+      "id": "profile-diagram",
+      "label": "Profile Diagram",
+      "level": "advanced",
+      "type": "diagram",
+      "diagramType": "structure",
+      "description": "Shows stereotypes, tagged values and profile extensions.",
+      "parent": "package-diagram",
+      "specRef": "§12.3",
+      "content": {
+        "purpose": "Domain-specific customization",
+        "elements": ["Profile", "Stereotype", "Extension", "Profile application"],
+        "stereotypes": ["Built-in: interface, enumeration", "Custom: Entity, DTO"]
+      }
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "uml-basics", "target": "class-diagram", "label": "requires"},
+    {"id": "e2", "source": "uml-basics", "target": "use-case-diagram", "label": "requires"},
+    {"id": "e3", "source": "class-diagram", "target": "object-diagram", "label": "leads to"},
+    {"id": "e4", "source": "class-diagram", "target": "sequence-diagram", "label": "supports"},
+    {"id": "e5", "source": "use-case-diagram", "target": "activity-diagram", "label": "elaborates"},
+    {"id": "e6", "source": "activity-diagram", "target": "state-machine", "label": "similar to"},
+    {"id": "e7", "source": "class-diagram", "target": "component-diagram", "label": "implements"},
+    {"id": "e8", "source": "component-diagram", "target": "deployment-diagram", "label": "deploys to"},
+    {"id": "e9", "source": "sequence-diagram", "target": "timing-diagram", "label": "extends"},
+    {"id": "e10", "source": "package-diagram", "target": "profile-diagram", "label": "extends"},
+    {"id": "e11", "source": "package-diagram", "target": "component-diagram", "label": "contains"}
+  ],
+  "levels": [
+    {
+      "id": "beginner",
+      "name": "Beginner",
+      "color": "#22c55e",
+      "description": "Start here! Learn UML fundamentals, basic diagrams and notation."
+    },
+    {
+      "id": "intermediate",
+      "name": "Intermediate",
+      "color": "#f59e0b",
+      "description": "Build on basics with behavioral diagrams and dynamic modeling."
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced",
+      "color": "#ef4444",
+      "description": "Master timing constraints, profiles, and domain-specific extensions."
+    }
+  ],
+  "resources": [
+    {
+      "id": "uml-guide",
+      "name": "UML 2.5.1 Interactive Guide",
+      "url": "https://uml-two.vercel.app/",
+      "type": "interactive",
+      "description": "Official OMG specification-based interactive reference guide"
+    },
+    {
+      "id": "omg-spec",
+      "name": "OMG UML 2.5 Specification",
+      "url": "https://www.omg.org/spec/UML/2.5/",
+      "type": "specification",
+      "description": "Official OMG UML 2.5 specification document"
+    },
+    {
+      "id": "plantuml",
+      "name": "PlantUML",
+      "url": "https://plantuml.com/",
+      "type": "tool",
+      "description": "Open-source tool for creating UML diagrams from text"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "url": "https://mermaid.js.org/",
+      "type": "tool",
+      "description": "Markdown-based diagram generation"
+    }
+  ]
+}

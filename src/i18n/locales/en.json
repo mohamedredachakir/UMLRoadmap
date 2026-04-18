@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "roadmap": "Roadmap",
+    "docs": "Docs",
+    "handsOn": "Hands-On",
+    "search": "Search..."
+  },
+  "home": {
+    "title": "Master UML 2.5",
+    "subtitle": "Interactive roadmap, progress tracking, and hands-on practice tools to master the Unified Modeling Language.",
+    "startRoadmap": "Start Roadmap",
+    "viewDocs": "View Documentation",
+    "features": {
+      "roadmap": "Interactive Roadmap",
+      "diagrams": "14 Diagram Types",
+      "progress": "Progress Tracking",
+      "practice": "Hands-On Practice"
+    }
+  },
+  "roadmap": {
+    "title": "Interactive Roadmap",
+    "subtitle": "Click any node to view details",
+    "all": "All",
+    "structural": "Structural",
+    "behavioral": "Behavioral",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "skipped": "Skipped"
+    },
+    "viewDetails": "View Details",
+    "keyElements": "Key Elements",
+    "relationships": "Relationships"
+  },
+  "docs": {
+    "title": "UML 2.5 Documentation",
+    "subtitle": "Complete reference based on OMG UML 2.5.1 specification.",
+    "searchPlaceholder": "Search terms, diagrams...",
+    "quickNav": "Quick Navigation",
+    "glossary": "Glossary",
+    "structural": "Structural Diagrams",
+    "behavioral": "Behavioral Diagrams"
+  },
+  "handsOn": {
+    "title": "Hands-On Practice",
+    "subtitle": "Create and preview UML diagrams interactively using Mermaid syntax.",
+    "editor": "Mermaid Editor",
+    "preview": "Preview",
+    "render": "Render Diagram",
+    "templates": "Templates",
+    "copy": "Copy",
+    "docs": "Docs",
+    "examples": "Quick Examples",
+    "external": "External Tools"
+  }
+}
